@@ -4,129 +4,293 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minimarket El Ahorro | Abastos y Delivery en Caracas</title>
-  <meta name="description" content="Minimarket en Caracas con delivery a domicilio. Víveres, bebidas, limpieza y más. Pide por WhatsApp en minutos.">
+  <title>Minimarket El Ahorro | Víveres y Delivery en Caracas</title>
+  <meta name="description" content="Minimarket en Caracas con delivery en 30 min. Víveres, bebidas, limpieza y más. Pide por WhatsApp.">
   <meta property="og:title" content="Minimarket El Ahorro — Demo de OBDesign">
   <meta property="og:description" content="Web profesional en 48h. Haz clic para ver la demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://demo-minimarket.orlandesing.workers.dev">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; }
     .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.1); }
     .wa-float svg { width: 32px; height: 32px; fill: white; }
+    .card-lift { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
   </style>
 </head>
-<body class="bg-white text-slate-800 font-sans">
+<body class="bg-white text-slate-800">
 
+  <!-- HEADER -->
   <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-yellow-100 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <span class="font-extrabold text-xl text-yellow-700">🛒 Minimarket El Ahorro</span>
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center text-slate-900 font-extrabold">M</div>
+        <div>
+          <p class="font-display font-extrabold text-slate-900 leading-none">Minimarket El Ahorro</p>
+          <p class="text-[10px] text-slate-500 font-mono tracking-widest">DELIVERY · CARACAS</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#categorias" class="hover:text-yellow-600 transition">Categorías</a>
+        <a href="#productos" class="hover:text-yellow-600 transition">Productos</a>
+        <a href="#ofertas" class="hover:text-yellow-600 transition">Ofertas</a>
+      </div>
       <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
-         class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold transition">
+         class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-4 py-2 rounded-lg text-sm font-bold transition shadow-md shadow-yellow-400/30">
         Pedir por WhatsApp
       </a>
     </div>
   </header>
 
-  <!-- HERO FULL-SCREEN CON IMAGEN DE PRODUCTOS + CTA -->
-  <section class="relative min-h-[75vh] flex items-center justify-center text-center">
-    <img src="https://images.unsplash.com/photo-1601599963565-b7f49deb352a?auto=format&fit=crop&w=1600&q=80"
-         alt="Productos de minimarket" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-gradient-to-br from-black/70 via-black/60 to-black/80"></div>
-    <div class="relative z-10 px-4 max-w-3xl">
-      <span class="inline-block bg-yellow-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-full mb-4">
-        Delivery en 30 minutos
-      </span>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white">
-        Todo lo que necesitas, <span class="text-yellow-400">sin salir de casa</span>
-      </h1>
-      <p class="mt-4 text-slate-200 text-lg">
-        Víveres, bebidas, limpieza y más. Pide por WhatsApp y te lo llevamos.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
-           class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-7 py-3.5 rounded-xl font-bold shadow-lg transition">
-          Hacer pedido por WhatsApp
-        </a>
-        <a href="#categorias" class="px-7 py-3.5 rounded-xl font-semibold border-2 border-white text-white hover:bg-white hover:text-slate-900 transition">
-          Ver categorías
-        </a>
+  <!-- HERO PRO -->
+  <section class="relative overflow-hidden">
+    <img src="https://images.pexels.com/photos/1005638/pexels-photo-1005638.jpeg?auto=compress&cs=tinysrgb&w=1800"
+         alt="Minimarket" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-yellow-900/70 to-black/85"></div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-5 gap-10 items-center">
+      <div class="md:col-span-3 text-white" data-aos="fade-right">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-yellow-200 text-xs font-semibold px-3 py-1.5 rounded-full mb-5 backdrop-blur">
+          <span>🚚</span> Delivery en 30 minutos
+        </div>
+        <h1 class="font-display text-4xl md:text-6xl font-extrabold leading-tight">
+          Todo lo que necesitas, <span class="text-yellow-400">sin salir de casa</span>
+        </h1>
+        <p class="mt-5 text-slate-200 text-lg max-w-xl">
+          Víveres, bebidas, limpieza y más. Pide por WhatsApp y te lo llevamos hasta la puerta. Precios de barrio, servicio de primera.
+        </p>
+
+        <!-- Barra de búsqueda -->
+        <div class="mt-7 max-w-md">
+          <div class="flex items-center bg-white rounded-xl shadow-2xl overflow-hidden">
+            <span class="pl-4 text-slate-400">🔍</span>
+            <input type="text" placeholder="¿Qué producto buscas hoy?"
+                   class="flex-1 px-3 py-3.5 text-slate-800 outline-none">
+            <a href="https://wa.me/584123211098?text=Hola,%20busco%20un%20producto" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-5 py-3.5 font-bold text-sm transition">Buscar</a>
+          </div>
+          <p class="text-yellow-200/70 text-xs mt-2">Ej: harina, arroz, refrescos, detergente...</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
+             class="bg-yellow-400 hover:bg-yellow-300 text-slate-900 px-7 py-3.5 rounded-xl font-bold shadow-lg shadow-yellow-500/30 transition transform hover:-translate-y-0.5">
+            Pedir por WhatsApp
+          </a>
+          <a href="#productos" class="px-7 py-3.5 rounded-xl font-semibold border border-white/30 text-white hover:bg-white/10 transition">
+            Ver productos
+          </a>
+        </div>
+      </div>
+
+      <!-- Panel de stats -->
+      <div class="md:col-span-2" data-aos="fade-left">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-6 text-white">
+          <p class="text-yellow-200 text-xs font-mono tracking-widest">MINIMARKET VERIFICADO</p>
+          <div class="mt-4 space-y-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-yellow-400/20 flex items-center justify-center text-2xl">🚚</div>
+              <div>
+                <p class="font-bold">Delivery 30 min</p>
+                <p class="text-xs text-yellow-100/70">En toda Caracas</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-yellow-400/20 flex items-center justify-center text-2xl">🛍️</div>
+              <div>
+                <p class="font-bold">+1,200 productos</p>
+                <p class="text-xs text-yellow-100/70">En stock permanente</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-yellow-400/20 flex items-center justify-center text-2xl">💳</div>
+              <div>
+                <p class="font-bold">Pago fácil</p>
+                <p class="text-xs text-yellow-100/70">Efectivo, Pago Móvil, Zelle</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/15">
+            <p class="text-xs text-yellow-100/70 mb-2">Horario de hoy</p>
+            <p class="font-mono text-yellow-300 text-sm">07:00 — 22:00</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- BARRA DE CATEGORÍAS (estilo e-commerce) -->
-  <section id="categorias" class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-3xl font-bold text-center">Compra por categorías</h2>
-    <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
-      <a href="https://wa.me/584123211098?text=Quiero%20víveres" class="bg-yellow-50 p-5 rounded-2xl text-center hover:bg-yellow-100 transition border border-yellow-100">
-        <div class="text-3xl">🌾</div>
-        <h3 class="font-bold mt-2 text-sm">Víveres</h3>
-        <p class="text-xs text-slate-500 mt-1">Arroz, harina, pasta</p>
+  <!-- BANNER DE CONFIANZA -->
+  <section class="bg-yellow-400 text-slate-900 py-4">
+    <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-center items-center gap-x-8 gap-y-2 text-sm font-bold">
+      <span>🚚 Delivery gratis desde $20</span>
+      <span>💳 Pago Móvil, Zelle, efectivo</span>
+      <span>⏱️ Respuesta en menos de 2 minutos</span>
+      <span>🛒 Precios de barrio</span>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section id="categorias" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="font-display text-3xl md:text-4xl font-bold">Compra por categorías</h2>
+      <p class="text-slate-600 mt-2">Todo el minimarket a un clic de distancia</p>
+    </div>
+    <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-5">
+      <a href="https://wa.me/584123211098?text=Quiero%20víveres" class="card-lift bg-yellow-50 p-6 rounded-2xl text-center border border-yellow-100">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl">🌾</div>
+        <h3 class="font-display font-bold mt-3">Víveres</h3>
+        <p class="text-xs text-slate-600 mt-1">Arroz, harina, pasta</p>
       </a>
-      <a href="https://wa.me/584123211098?text=Quiero%20bebidas" class="bg-yellow-50 p-5 rounded-2xl text-center hover:bg-yellow-100 transition border border-yellow-100">
-        <div class="text-3xl">🥤</div>
-        <h3 class="font-bold mt-2 text-sm">Bebidas</h3>
-        <p class="text-xs text-slate-500 mt-1">Refrescos, agua, jugos</p>
+      <a href="https://wa.me/584123211098?text=Quiero%20bebidas" class="card-lift bg-yellow-50 p-6 rounded-2xl text-center border border-yellow-100">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl">🥤</div>
+        <h3 class="font-display font-bold mt-3">Bebidas</h3>
+        <p class="text-xs text-slate-600 mt-1">Refrescos, agua, jugos</p>
       </a>
-      <a href="https://wa.me/584123211098?text=Quiero%20limpieza" class="bg-yellow-50 p-5 rounded-2xl text-center hover:bg-yellow-100 transition border border-yellow-100">
-        <div class="text-3xl">🧼</div>
-        <h3 class="font-bold mt-2 text-sm">Limpieza</h3>
-        <p class="text-xs text-slate-500 mt-1">Detergente, cloro, jabón</p>
+      <a href="https://wa.me/584123211098?text=Quiero%20limpieza" class="card-lift bg-yellow-50 p-6 rounded-2xl text-center border border-yellow-100">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl">🧼</div>
+        <h3 class="font-display font-bold mt-3">Limpieza</h3>
+        <p class="text-xs text-slate-600 mt-1">Detergente, cloro, jabón</p>
       </a>
-      <a href="https://wa.me/584123211098?text=Quiero%20lácteos" class="bg-yellow-50 p-5 rounded-2xl text-center hover:bg-yellow-100 transition border border-yellow-100">
-        <div class="text-3xl">🥛</div>
-        <h3 class="font-bold mt-2 text-sm">Lácteos</h3>
-        <p class="text-xs text-slate-500 mt-1">Leche, queso, mantequilla</p>
+      <a href="https://wa.me/584123211098?text=Quiero%20lácteos" class="card-lift bg-yellow-50 p-6 rounded-2xl text-center border border-yellow-100">
+        <div class="w-14 h-14 mx-auto rounded-xl bg-yellow-400 text-slate-900 flex items-center justify-center text-3xl">🥛</div>
+        <h3 class="font-display font-bold mt-3">Lácteos</h3>
+        <p class="text-xs text-slate-600 mt-1">Leche, queso, mantequilla</p>
       </a>
     </div>
   </section>
 
-  <!-- PRODUCTOS DESTACADOS -->
-  <section class="bg-slate-50 py-16">
+  <!-- PRODUCTOS -->
+  <section id="productos" class="bg-slate-50 py-16">
     <div class="max-w-6xl mx-auto px-4">
-      <h2 class="text-3xl font-bold text-center">Productos destacados</h2>
-      <p class="text-center text-slate-600 mt-2">Lo más pedido esta semana</p>
+      <div class="text-center" data-aos="fade-up">
+        <h2 class="font-display text-3xl md:text-4xl font-bold">Productos destacados</h2>
+        <p class="text-slate-600 mt-2">Lo más pedido esta semana</p>
+      </div>
       <div class="mt-10 grid sm:grid-cols-2 md:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=500&q=80" alt="Arroz" class="w-full h-36 object-cover">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/1054655/pexels-photo-1054655.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Arroz" class="w-full h-40 object-cover">
+            <span class="absolute top-2 left-2 bg-yellow-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">TOP</span>
+          </div>
           <div class="p-4">
-            <h3 class="font-bold text-sm">Arroz 1kg</h3>
+            <h3 class="font-display font-bold">Arroz 1kg</h3>
             <p class="text-xs text-slate-500 mt-1">Marca premium</p>
-            <p class="mt-2 font-bold text-yellow-700">$1.50</p>
-            <a href="https://wa.me/584123211098?text=Quiero%20arroz%201kg" class="mt-3 block text-center bg-slate-900 text-white py-2 rounded-lg text-xs font-semibold">Pedir</a>
+            <div class="mt-2 flex items-center justify-between">
+              <p class="font-bold text-yellow-700">$1.50</p>
+              <span class="text-[10px] text-slate-400 line-through">$1.80</span>
+            </div>
+            <a href="https://wa.me/584123211098?text=Quiero%20arroz%201kg" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
           </div>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1587049354863-245d4e8e15e0?auto=format&fit=crop&w=500&q=80" alt="Harina" class="w-full h-36 object-cover">
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="50">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/4198025/pexels-photo-4198025.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Harina" class="w-full h-40 object-cover">
+            <span class="absolute top-2 left-2 bg-yellow-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">TOP</span>
+          </div>
           <div class="p-4">
-            <h3 class="font-bold text-sm">Harina PAN</h3>
+            <h3 class="font-display font-bold">Harina PAN</h3>
             <p class="text-xs text-slate-500 mt-1">1kg · para arepas</p>
-            <p class="mt-2 font-bold text-yellow-700">$1.20</p>
-            <a href="https://wa.me/584123211098?text=Quiero%20harina%20PAN" class="mt-3 block text-center bg-slate-900 text-white py-2 rounded-lg text-xs font-semibold">Pedir</a>
+            <div class="mt-2 flex items-center justify-between">
+              <p class="font-bold text-yellow-700">$1.20</p>
+              <span class="text-[10px] text-slate-400 line-through">$1.40</span>
+            </div>
+            <a href="https://wa.me/584123211098?text=Quiero%20harina%20PAN" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
           </div>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=500&q=80" alt="Café" class="w-full h-36 object-cover">
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="100">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Café" class="w-full h-40 object-cover">
+            <span class="absolute top-2 left-2 bg-yellow-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">NUEVO</span>
+          </div>
           <div class="p-4">
-            <h3 class="font-bold text-sm">Café 500g</h3>
+            <h3 class="font-display font-bold">Café 500g</h3>
             <p class="text-xs text-slate-500 mt-1">Molido o en grano</p>
-            <p class="mt-2 font-bold text-yellow-700">$4.50</p>
-            <a href="https://wa.me/584123211098?text=Quiero%20café" class="mt-3 block text-center bg-slate-900 text-white py-2 rounded-lg text-xs font-semibold">Pedir</a>
+            <div class="mt-2 flex items-center justify-between">
+              <p class="font-bold text-yellow-700">$4.50</p>
+              <span class="text-[10px] text-slate-400 line-through">$5.00</span>
+            </div>
+            <a href="https://wa.me/584123211098?text=Quiero%20café" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
           </div>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=500&q=80" alt="Aceite" class="w-full h-36 object-cover">
-          <div class="p-4">
-            <h3 class="font-bold text-sm">Aceite 1L</h3>
-            <p class="text-xs text-slate-500 mt-1">Vegetal</p>
-            <p class="mt-2 font-bold text-yellow-700">$3.00</p>
-            <a href="https://wa.me/584123211098?text=Quiero%20aceite" class="mt-3 block text-center bg-slate-900 text-white py-2 rounded-lg text-xs font-semibold">Pedir</a>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden card-lift" data-aos="zoom-in" data-aos-delay="150">
+          <div class="relative">
+            <img src="https://images.pexels.com/photos/33783/olive-oil-salad-dressing-cooking-olive.jpg?auto=compress&cs=tinysrgb&w=600" alt="Aceite" class="w-full h-40 object-cover">
+            <span class="absolute top-2 left-2 bg-yellow-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">OFERTA</span>
           </div>
+          <div class="p-4">
+            <h3 class="font-display font-bold">Aceite 1L</h3>
+            <p class="text-xs text-slate-500 mt-1">Vegetal</p>
+            <div class="mt-2 flex items-center justify-between">
+              <p class="font-bold text-yellow-700">$3.00</p>
+              <span class="text-[10px] text-slate-400 line-through">$3.60</span>
+            </div>
+            <a href="https://wa.me/584123211098?text=Quiero%20aceite" class="mt-3 block text-center bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg text-xs font-bold transition">Pedir</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ COMPRARNOS -->
+  <section id="ofertas" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-2xl order-2 md:order-1" data-aos="fade-right">
+        <img src="https://images.pexels.com/photos/264636/pexels-photo-264636.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Minimarket" class="w-full h-80 object-cover">
+      </div>
+      <div class="order-1 md:order-2" data-aos="fade-left">
+        <span class="text-yellow-600 font-mono text-xs tracking-widest">// OFERTAS DE LA SEMANA</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Ahorra con nosotros cada semana</h2>
+        <p class="text-slate-600 mt-4">Descuentos reales en productos básicos. Sigue nuestras ofertas por WhatsApp y recibe en la comodidad de tu casa.</p>
+        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="font-display text-3xl font-extrabold text-yellow-600">30<span class="text-lg">min</span></p>
+            <p class="text-xs text-slate-500 mt-1">Delivery</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-yellow-600">+1.2K</p>
+            <p class="text-xs text-slate-500 mt-1">Productos</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-yellow-600">-20%</p>
+            <p class="text-xs text-slate-500 mt-1">Ofertas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO -->
+  <section class="bg-slate-950 text-white py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+      <p class="text-5xl">"</p>
+      <p class="text-xl md:text-2xl font-display font-medium mt-2">
+        Hago el mercado de la semana por WhatsApp y me llega en media hora. Es lo más cómodo que he probado en el barrio.
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-yellow-400 text-slate-900 flex items-center justify-center font-bold">J</div>
+        <div class="text-left">
+          <p class="font-bold text-sm">José R.</p>
+          <p class="text-yellow-300 text-xs">Cliente fiel</p>
         </div>
       </div>
     </div>
@@ -134,28 +298,33 @@
 
   <!-- FORMULARIO -->
   <section class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">¿Buscas algo en específico?</h2>
-    <p class="text-center text-slate-600 mt-2">Escríbenos y te avisamos cuando llegue</p>
-    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-yellow-50 p-6 rounded-2xl">
+    <div class="text-center" data-aos="fade-up">
+      <h2 class="font-display text-3xl font-bold">¿Buscas algo en específico?</h2>
+      <p class="text-slate-600 mt-2">Escríbenos y te avisamos cuando llegue</p>
+    </div>
+    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-yellow-50 p-6 rounded-2xl border border-yellow-100" data-aos="fade-up">
       <input type="hidden" name="_subject" value="Lead desde DEMO Minimarket">
-      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-yellow-200">
-      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg border border-yellow-200">
-      <textarea name="producto" rows="3" placeholder="¿Qué producto buscas?" class="w-full p-3 rounded-lg border border-yellow-200"></textarea>
-      <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-bold transition">Enviar consulta</button>
+      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+      <input type="tel" name="telefono" placeholder="Tu WhatsApp" required class="w-full p-3 rounded-lg border border-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+      <textarea name="producto" rows="3" placeholder="¿Qué producto buscas?" class="w-full p-3 rounded-lg border border-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-400"></textarea>
+      <button type="submit" class="bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-6 py-3 rounded-xl font-bold transition">Enviar consulta</button>
     </form>
   </section>
 
+  <!-- FOOTER -->
   <footer class="bg-yellow-900 text-yellow-100 py-8 text-center text-sm">
     <p class="flex items-center justify-center gap-2 flex-wrap">
       <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
       <span>Design · Demo creada por <strong>OBDesign</strong></span>
     </p>
-    <p class="mt-1">¿Quieres una web así? <a href="https://wa.me/584123211098" class="text-yellow-300 underline">Escríbeme</a></p>
+    <p class="mt-1">¿Quieres una web así para tu minimarket? <a href="https://wa.me/584123211098" class="text-yellow-300 underline">Escríbeme</a></p>
   </footer>
 
   <a href="https://wa.me/584123211098?text=Hola%20OBDesign,%20quiero%20una%20web%20como%20esta" target="_blank" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.348-.495.116-.198.058-.372-.03-.521-.086-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80 });</script>
 </body>
 </html>
